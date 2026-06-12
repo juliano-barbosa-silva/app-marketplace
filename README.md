@@ -1,43 +1,43 @@
 # Marketplace API
 
-Sistema de marketplace desenvolvido com **Java e Spring Boot**, inspirado em plataformas de e-commerce de grande escala. O projeto contempla o ciclo completo de compra, incluindo cadastro de produtos, controle de estoque, processamento de pagamentos, expedição e entrega.
+Sistema de marketplace desenvolvido com **Java** e **Spring Boot**, inspirado em plataformas de e-commerce de grande escala. O projeto contempla o ciclo completo de compra, incluindo cadastro de produtos, controle de estoque, processamento de pagamentos, expedição e entrega.
 
 ## Objetivo
 
-Demonstrar a construção de uma aplicação distribuída baseada em microsserviços, utilizando comunicação síncrona e assíncrona através do Apache Kafka.
+Demonstrar a construção de uma aplicação distribuída baseada em microsserviços, utilizando comunicação síncrona e assíncrona através do **Apache Kafka**.
 
 ---
 
 ## Funcionalidades
 
 ### Produtos
-- Cadastro de produtos;
-- Consulta de produtos;
-- Atualização de informações;
-- Exclusão lógica;
-- Pesquisa por nome e categoria.
+- Cadastro de produtos
+- Consulta de produtos
+- Atualização de informações
+- Exclusão lógica
+- Pesquisa por nome e categoria
 
 ### Estoque
-- Controle de quantidade disponível;
-- Reserva de estoque durante a compra;
-- Confirmação da baixa após aprovação do pagamento;
-- Devolução automática em caso de falha.
+- Controle de quantidade disponível
+- Reserva de estoque durante a compra
+- Confirmação da baixa após aprovação do pagamento
+- Devolução automática em caso de falha
 
 ### Pagamentos
-- Processamento de pagamentos;
-- Aprovação e rejeição simuladas;
-- Registro do histórico de transações;
-- Publicação de eventos de pagamento.
+- Processamento de pagamentos
+- Aprovação e rejeição simuladas
+- Registro do histórico de transações
+- Publicação de eventos de pagamento
 
 ### Envio
-- Geração automática da remessa;
-- Criação do código de rastreamento;
-- Atualização do status logístico.
+- Geração automática da remessa
+- Criação do código de rastreamento
+- Atualização do status logístico
 
 ### Entrega
-- Atualização do status da entrega;
-- Consulta do rastreamento;
-- Confirmação da entrega ao cliente.
+- Atualização do status da entrega
+- Consulta do rastreamento
+- Confirmação da entrega ao cliente
 
 ---
 
@@ -63,14 +63,14 @@ API Gateway
 
 ### Fluxo de Compra
 
-1. Cliente realiza a compra;
-2. Product Service valida o produto;
-3. Inventory Service reserva o estoque;
-4. Payment Service processa o pagamento;
-5. Kafka publica o evento de pagamento aprovado;
-6. Shipping Service gera o envio;
-7. Delivery Service acompanha a entrega;
-8. Cliente recebe o pedido concluído.
+1. Cliente realiza a compra
+2. Product Service valida o produto
+3. Inventory Service reserva o estoque
+4. Payment Service processa o pagamento
+5. Kafka publica o evento de pagamento aprovado
+6. Shipping Service gera o envio
+7. Delivery Service acompanha a entrega
+8. Cliente recebe o pedido concluído
 
 ---
 
@@ -78,39 +78,49 @@ API Gateway
 
 ### Backend
 
-- Java 21;
-- Spring Boot 3;
-- Spring Web;
-- Spring Data JPA;
-- Spring Validation;
-- Spring Security;
-- Spring Actuator;
-- Lombok;
-- Maven.
+| Tecnologia | Descrição |
+|---|---|
+| Java 21 | Linguagem principal |
+| Spring Boot 3 | Framework base |
+| Spring Web | API REST |
+| Spring Data JPA | Persistência |
+| Spring Validation | Validação de dados |
+| Spring Security | Segurança |
+| Spring Actuator | Monitoramento |
+| Lombok | Redução de boilerplate |
+| Maven | Gerenciamento de dependências |
 
 ### Mensageria
 
-- Apache Kafka;
-- Spring Kafka.
+| Tecnologia | Descrição |
+|---|---|
+| Apache Kafka | Broker de mensagens |
+| Spring Kafka | Integração com Kafka |
 
 ### Banco de Dados
 
-- PostgreSQL;
-- Flyway para versionamento.
+| Tecnologia | Descrição |
+|---|---|
+| PostgreSQL | Banco relacional |
+| Flyway | Versionamento de schema |
 
 ### Observabilidade
 
-- Micrometer;
-- Prometheus;
-- Grafana;
-- OpenTelemetry (opcional).
+| Tecnologia | Descrição |
+|---|---|
+| Micrometer | Coleta de métricas |
+| Prometheus | Armazenamento de métricas |
+| Grafana | Visualização de métricas |
+| OpenTelemetry | Rastreamento distribuído (opcional) |
 
 ### Testes
 
-- JUnit 5;
-- Mockito;
-- Testcontainers;
-- Spring Boot Test.
+| Tecnologia | Descrição |
+|---|---|
+| JUnit 5 | Framework de testes |
+| Mockito | Mocks e stubs |
+| Testcontainers | Testes de integração com containers |
+| Spring Boot Test | Suporte a testes Spring |
 
 ---
 
@@ -118,14 +128,12 @@ API Gateway
 
 ### Product Service
 
-Responsável pelo catálogo.
+Responsável pelo catálogo de produtos.
 
-#### Entidades
-
-##### Product
+#### Entidade: `Product`
 
 | Campo | Tipo |
-|---------|------|
+|---|---|
 | id | UUID |
 | name | String |
 | description | String |
@@ -148,43 +156,39 @@ DELETE /products/{id}
 
 ### Inventory Service
 
-Responsável pelo estoque.
+Responsável pelo controle de estoque.
 
-#### Entidades
-
-##### Inventory
+#### Entidade: `Inventory`
 
 | Campo | Tipo |
-|---------|------|
+|---|---|
 | productId | UUID |
 | quantity | Integer |
 | updatedAt | LocalDateTime |
 
 #### Operações
 
-- Reservar estoque;
-- Confirmar baixa;
-- Liberar reserva.
+- Reservar estoque
+- Confirmar baixa
+- Liberar reserva
 
 ---
 
 ### Payment Service
 
-Responsável pelo pagamento.
+Responsável pelo processamento de pagamentos.
 
-#### Entidades
-
-##### Payment
+#### Entidade: `Payment`
 
 | Campo | Tipo |
-|---------|------|
+|---|---|
 | id | UUID |
 | orderId | UUID |
 | amount | BigDecimal |
 | status | String |
 | processedAt | LocalDateTime |
 
-#### Status
+#### Status possíveis
 
 ```
 PENDING
@@ -196,20 +200,18 @@ REJECTED
 
 ### Shipping Service
 
-Responsável pela expedição.
+Responsável pela expedição dos pedidos.
 
-#### Entidades
-
-##### Shipment
+#### Entidade: `Shipment`
 
 | Campo | Tipo |
-|---------|------|
+|---|---|
 | id | UUID |
 | orderId | UUID |
 | trackingCode | String |
 | status | String |
 
-#### Status
+#### Status possíveis
 
 ```
 CREATED
@@ -221,21 +223,19 @@ DELIVERED
 
 ### Delivery Service
 
-Responsável pela entrega.
+Responsável pelo acompanhamento da entrega.
 
 #### Funcionalidades
 
-- Atualizar rastreamento;
-- Consultar histórico;
-- Confirmar entrega.
+- Atualizar rastreamento
+- Consultar histórico
+- Confirmar entrega
 
 ---
 
 ## Eventos Kafka
 
-### Tópicos
-
-### Estoque
+### Tópicos de Estoque
 
 ```
 inventory-reserved
@@ -243,29 +243,27 @@ inventory-released
 inventory-confirmed
 ```
 
-### Pagamento
+### Tópicos de Pagamento
 
 ```
 payment-approved
 payment-rejected
 ```
 
-### Envio
+### Tópicos de Envio
 
 ```
 shipment-created
 shipment-updated
 ```
 
-### Entrega
+### Tópicos de Entrega
 
 ```
 delivery-completed
 ```
 
----
-
-## Exemplo do Fluxo de Eventos
+### Fluxo de Eventos
 
 ```
 Pedido criado
@@ -290,7 +288,7 @@ Entrega realizada
 
 ## Banco de Dados
 
-Cada microsserviço possui seu próprio banco de dados.
+Cada microsserviço possui seu próprio banco de dados isolado, seguindo o padrão **Database per Service**:
 
 ```
 product_db
@@ -300,34 +298,96 @@ shipping_db
 delivery_db
 ```
 
-### Benefícios
-
-- Baixo acoplamento;
-- Independência de deploy;
-- Escalabilidade horizontal;
-- Isolamento de falhas.
+**Benefícios:**
+- Baixo acoplamento
+- Independência de deploy
+- Escalabilidade horizontal
+- Isolamento de falhas
 
 ---
 
 ## Estrutura do Projeto
 
 ```
-marketplace-api
-├── api-gateway
-├── product-service
-├── inventory-service
-├── payment-service
-├── shipping-service
-├── delivery-service
+marketplace-api/
+│
+├── pom.xml
+├── README.md
 ├── docker-compose.yml
-└── README.md
+├── .gitignore
+│
+├── api-gateway/
+├── product-service/
+├── inventory-service/
+├── payment-service/
+├── shipping-service/
+└── delivery-service/
+```
+
+### Estrutura interna de cada serviço
+
+```
+src/
+├── main/
+│   ├── java/com/empresa/marketplace/
+│   │   ├── MarketplaceApplication.java
+│   │   │
+│   │   ├── domain/
+│   │   │   ├── model/
+│   │   │   ├── exception/
+│   │   │   └── repository/
+│   │   │
+│   │   ├── application/
+│   │   │   ├── usecase/
+│   │   │   ├── dto/
+│   │   │   ├── mapper/
+│   │   │   └── gateway/
+│   │   │
+│   │   ├── infrastructure/
+│   │   │   ├── config/
+│   │   │   ├── persistence/
+│   │   │   ├── kafka/
+│   │   │   └── web/
+│   │   │
+│   │   └── shared/
+│   │       ├── util/
+│   │       └── constants/
+│   │
+│   └── resources/
+│       ├── application.yml
+│       ├── application-dev.yml
+│       ├── application-prod.yml
+│       └── db/migration/
+│
+└── test/
+    └── java/com/empresa/marketplace/
+        ├── application/
+        ├── domain/
+        ├── infrastructure/
+        └── integration/
+```
+
+### Fluxo da aplicação
+
+```
+HTTP Request → Controller → Use Case → Domain → Repository Interface
+                                                        │
+                                              Repository Adapter → Database
+
+Use Case → Gateway → Kafka Producer → Kafka Topic → Kafka Consumer → Novo Use Case
 ```
 
 ---
 
 ## Executando Localmente
 
-### Subir infraestrutura
+### Pré-requisitos
+
+- Java 21+
+- Maven
+- Docker e Docker Compose
+
+### 1. Subir a infraestrutura
 
 ```bash
 docker-compose up -d
@@ -335,12 +395,12 @@ docker-compose up -d
 
 Serviços iniciados:
 
-- PostgreSQL;
-- Apache Kafka;
-- Zookeeper;
-- Kafka UI.
+- PostgreSQL
+- Apache Kafka
+- Zookeeper
+- Kafka UI
 
-### Executar os microsserviços
+### 2. Executar os microsserviços
 
 ```bash
 mvn spring-boot:run
@@ -350,190 +410,17 @@ mvn spring-boot:run
 
 ## Melhorias Futuras
 
-- Implementar Saga Pattern;
-- Adicionar autenticação JWT;
-- Cache com Redis;
-- Circuit Breaker com Resilience4j;
-- Deploy com Kubernetes;
-- Integração contínua utilizando GitHub Actions;
-- Busca com Elasticsearch;
-- Recomendação de produtos baseada em eventos.
+- [ ] Implementar Saga Pattern
+- [ ] Adicionar autenticação JWT
+- [ ] Cache com Redis
+- [ ] Circuit Breaker com Resilience4j
+- [ ] Deploy com Kubernetes
+- [ ] Integração contínua com GitHub Actions
+- [ ] Busca com Elasticsearch
+- [ ] Recomendação de produtos baseada em eventos
 
 ---
 
 ## Autor
 
-Projeto desenvolvido para fins educacionais e demonstração de arquitetura moderna para entrevistas e estudos de Engenharia de Software Sênior.
-
-# Exemplo de arquitetura
-
-marketplace-api/
-│
-├── pom.xml
-├── README.md
-├── docker-compose.yml
-├── .gitignore
-│
-└── src
-├── main
-│   ├── java
-│   │   └── com
-│   │       └── empresa
-│   │           └── marketplace
-│   │               │
-│   │               ├── MarketplaceApplication.java
-│   │               │
-│   │               ├── domain
-│   │               │   ├── model
-│   │               │   │   ├── Product.java
-│   │               │   │   ├── Order.java
-│   │               │   │   └── Payment.java
-│   │               │   │
-│   │               │   ├── exception
-│   │               │   │   ├── BusinessException.java
-│   │               │   │   └── EntityNotFoundException.java
-│   │               │   │
-│   │               │   └── repository
-│   │               │       ├── ProductRepository.java
-│   │               │       ├── OrderRepository.java
-│   │               │       └── PaymentRepository.java
-│   │               │
-│   │               ├── application
-│   │               │   ├── usecase
-│   │               │   │   ├── product
-│   │               │   │   │   ├── CreateProductUseCase.java
-│   │               │   │   │   ├── FindProductUseCase.java
-│   │               │   │   │   ├── UpdateProductUseCase.java
-│   │               │   │   │   └── DeleteProductUseCase.java
-│   │               │   │   │
-│   │               │   │   └── order
-│   │               │   │       ├── CreateOrderUseCase.java
-│   │               │   │       └── ProcessPaymentUseCase.java
-│   │               │   │
-│   │               │   ├── dto
-│   │               │   │   ├── ProductDTO.java
-│   │               │   │   ├── OrderDTO.java
-│   │               │   │   └── PaymentDTO.java
-│   │               │   │
-│   │               │   ├── mapper
-│   │               │   │   ├── ProductMapper.java
-│   │               │   │   └── OrderMapper.java
-│   │               │   │
-│   │               │   └── gateway
-│   │               │       ├── ProductEventPublisher.java
-│   │               │       └── OrderEventPublisher.java
-│   │               │
-│   │               ├── infrastructure
-│   │               │   ├── config
-│   │               │   │   ├── KafkaConfig.java
-│   │               │   │   ├── DatabaseConfig.java
-│   │               │   │   ├── OpenApiConfig.java
-│   │               │   │   └── BeanConfig.java
-│   │               │   │
-│   │               │   ├── persistence
-│   │               │   │   ├── entity
-│   │               │   │   │   ├── ProductEntity.java
-│   │               │   │   │   ├── OrderEntity.java
-│   │               │   │   │   └── PaymentEntity.java
-│   │               │   │   │
-│   │               │   │   ├── repository
-│   │               │   │   │   ├── JpaProductRepository.java
-│   │               │   │   │   ├── JpaOrderRepository.java
-│   │               │   │   │   └── JpaPaymentRepository.java
-│   │               │   │   │
-│   │               │   │   └── adapter
-│   │               │   │       ├── ProductRepositoryAdapter.java
-│   │               │   │       ├── OrderRepositoryAdapter.java
-│   │               │   │       └── PaymentRepositoryAdapter.java
-│   │               │   │
-│   │               │   ├── kafka
-│   │               │   │   ├── producer
-│   │               │   │   │   ├── KafkaProductProducer.java
-│   │               │   │   │   └── KafkaOrderProducer.java
-│   │               │   │   │
-│   │               │   │   ├── consumer
-│   │               │   │   │   ├── PaymentConsumer.java
-│   │               │   │   │   └── StockConsumer.java
-│   │               │   │   │
-│   │               │   │   ├── event
-│   │               │   │   │   ├── ProductCreatedEvent.java
-│   │               │   │   │   ├── OrderCreatedEvent.java
-│   │               │   │   │   └── PaymentProcessedEvent.java
-│   │               │   │   │
-│   │               │   │   └── adapter
-│   │               │   │       └── KafkaEventPublisherAdapter.java
-│   │               │   │
-│   │               │   └── web
-│   │               │       ├── controller
-│   │               │       │   ├── ProductController.java
-│   │               │       │   ├── OrderController.java
-│   │               │       │   └── PaymentController.java
-│   │               │       │
-│   │               │       ├── request
-│   │               │       │   ├── CreateProductRequest.java
-│   │               │       │   ├── CreateOrderRequest.java
-│   │               │       │   └── PaymentRequest.java
-│   │               │       │
-│   │               │       ├── response
-│   │               │       │   ├── ProductResponse.java
-│   │               │       │   ├── OrderResponse.java
-│   │               │       │   └── PaymentResponse.java
-│   │               │       │
-│   │               │       └── exception
-│   │               │           └── GlobalExceptionHandler.java
-│   │               │
-│   │               └── shared
-│   │                   ├── util
-│   │                   │   ├── JsonUtils.java
-│   │                   │   └── DateUtils.java
-│   │                   │
-│   │                   └── constants
-│   │                       └── KafkaTopics.java
-│   │
-│   └── resources
-│       ├── application.yml
-│       ├── application-dev.yml
-│       ├── application-prod.yml
-│       └── db
-│           └── migration
-│               ├── V1__create_product_table.sql
-│               ├── V2__create_order_table.sql
-│               └── V3__create_payment_table.sql
-│
-└── test
-└── java
-└── com
-└── empresa
-└── marketplace
-├── application
-├── domain
-├── infrastructure
-└── integration
-
-# Fluxo da aplicação
-
-HTTP Request
-↓
-Controller
-↓
-Use Case
-↓
-Domain
-↓
-Repository Interface
-↓
-Repository Adapter
-↓
-MySQL
-
-Use Case
-↓
-Gateway
-↓
-Kafka Producer
-↓
-Kafka Topic
-↓
-Kafka Consumer
-↓
-Novo Use Case
+Projeto desenvolvido para fins educacionais e demonstração de arquitetura moderna para entrevistas e estudos de **Engenharia de Software Sênior**.
