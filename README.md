@@ -364,3 +364,176 @@ mvn spring-boot:run
 ## Autor
 
 Projeto desenvolvido para fins educacionais e demonstração de arquitetura moderna para entrevistas e estudos de Engenharia de Software Sênior.
+
+# Exemplo de arquitetura
+
+marketplace-api/
+│
+├── pom.xml
+├── README.md
+├── docker-compose.yml
+├── .gitignore
+│
+└── src
+├── main
+│   ├── java
+│   │   └── com
+│   │       └── empresa
+│   │           └── marketplace
+│   │               │
+│   │               ├── MarketplaceApplication.java
+│   │               │
+│   │               ├── domain
+│   │               │   ├── model
+│   │               │   │   ├── Product.java
+│   │               │   │   ├── Order.java
+│   │               │   │   └── Payment.java
+│   │               │   │
+│   │               │   ├── exception
+│   │               │   │   ├── BusinessException.java
+│   │               │   │   └── EntityNotFoundException.java
+│   │               │   │
+│   │               │   └── repository
+│   │               │       ├── ProductRepository.java
+│   │               │       ├── OrderRepository.java
+│   │               │       └── PaymentRepository.java
+│   │               │
+│   │               ├── application
+│   │               │   ├── usecase
+│   │               │   │   ├── product
+│   │               │   │   │   ├── CreateProductUseCase.java
+│   │               │   │   │   ├── FindProductUseCase.java
+│   │               │   │   │   ├── UpdateProductUseCase.java
+│   │               │   │   │   └── DeleteProductUseCase.java
+│   │               │   │   │
+│   │               │   │   └── order
+│   │               │   │       ├── CreateOrderUseCase.java
+│   │               │   │       └── ProcessPaymentUseCase.java
+│   │               │   │
+│   │               │   ├── dto
+│   │               │   │   ├── ProductDTO.java
+│   │               │   │   ├── OrderDTO.java
+│   │               │   │   └── PaymentDTO.java
+│   │               │   │
+│   │               │   ├── mapper
+│   │               │   │   ├── ProductMapper.java
+│   │               │   │   └── OrderMapper.java
+│   │               │   │
+│   │               │   └── gateway
+│   │               │       ├── ProductEventPublisher.java
+│   │               │       └── OrderEventPublisher.java
+│   │               │
+│   │               ├── infrastructure
+│   │               │   ├── config
+│   │               │   │   ├── KafkaConfig.java
+│   │               │   │   ├── DatabaseConfig.java
+│   │               │   │   ├── OpenApiConfig.java
+│   │               │   │   └── BeanConfig.java
+│   │               │   │
+│   │               │   ├── persistence
+│   │               │   │   ├── entity
+│   │               │   │   │   ├── ProductEntity.java
+│   │               │   │   │   ├── OrderEntity.java
+│   │               │   │   │   └── PaymentEntity.java
+│   │               │   │   │
+│   │               │   │   ├── repository
+│   │               │   │   │   ├── JpaProductRepository.java
+│   │               │   │   │   ├── JpaOrderRepository.java
+│   │               │   │   │   └── JpaPaymentRepository.java
+│   │               │   │   │
+│   │               │   │   └── adapter
+│   │               │   │       ├── ProductRepositoryAdapter.java
+│   │               │   │       ├── OrderRepositoryAdapter.java
+│   │               │   │       └── PaymentRepositoryAdapter.java
+│   │               │   │
+│   │               │   ├── kafka
+│   │               │   │   ├── producer
+│   │               │   │   │   ├── KafkaProductProducer.java
+│   │               │   │   │   └── KafkaOrderProducer.java
+│   │               │   │   │
+│   │               │   │   ├── consumer
+│   │               │   │   │   ├── PaymentConsumer.java
+│   │               │   │   │   └── StockConsumer.java
+│   │               │   │   │
+│   │               │   │   ├── event
+│   │               │   │   │   ├── ProductCreatedEvent.java
+│   │               │   │   │   ├── OrderCreatedEvent.java
+│   │               │   │   │   └── PaymentProcessedEvent.java
+│   │               │   │   │
+│   │               │   │   └── adapter
+│   │               │   │       └── KafkaEventPublisherAdapter.java
+│   │               │   │
+│   │               │   └── web
+│   │               │       ├── controller
+│   │               │       │   ├── ProductController.java
+│   │               │       │   ├── OrderController.java
+│   │               │       │   └── PaymentController.java
+│   │               │       │
+│   │               │       ├── request
+│   │               │       │   ├── CreateProductRequest.java
+│   │               │       │   ├── CreateOrderRequest.java
+│   │               │       │   └── PaymentRequest.java
+│   │               │       │
+│   │               │       ├── response
+│   │               │       │   ├── ProductResponse.java
+│   │               │       │   ├── OrderResponse.java
+│   │               │       │   └── PaymentResponse.java
+│   │               │       │
+│   │               │       └── exception
+│   │               │           └── GlobalExceptionHandler.java
+│   │               │
+│   │               └── shared
+│   │                   ├── util
+│   │                   │   ├── JsonUtils.java
+│   │                   │   └── DateUtils.java
+│   │                   │
+│   │                   └── constants
+│   │                       └── KafkaTopics.java
+│   │
+│   └── resources
+│       ├── application.yml
+│       ├── application-dev.yml
+│       ├── application-prod.yml
+│       └── db
+│           └── migration
+│               ├── V1__create_product_table.sql
+│               ├── V2__create_order_table.sql
+│               └── V3__create_payment_table.sql
+│
+└── test
+└── java
+└── com
+└── empresa
+└── marketplace
+├── application
+├── domain
+├── infrastructure
+└── integration
+
+# Fluxo da aplicação
+
+HTTP Request
+↓
+Controller
+↓
+Use Case
+↓
+Domain
+↓
+Repository Interface
+↓
+Repository Adapter
+↓
+MySQL
+
+Use Case
+↓
+Gateway
+↓
+Kafka Producer
+↓
+Kafka Topic
+↓
+Kafka Consumer
+↓
+Novo Use Case
